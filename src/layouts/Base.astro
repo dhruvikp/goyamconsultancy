@@ -1,0 +1,133 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { site } from "../site.config";
+
+interface Props { title?: string; description?: string }
+const {
+  title = `${site.name} — AI Agents, Consulting & Training`,
+  description = site.description,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = import.meta.env.BASE_URL;
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: Astro.site?.toString(),
+  logo: new URL("/goyam-icon-512.png", Astro.site).toString(),
+  email: site.email,
+  telephone: site.phone,
+  foundingDate: "2018",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: "Ahmedabad",
+    addressRegion: "Gujarat",
+    postalCode: "380007",
+    addressCountry: "IN",
+  },
+};
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#07090D" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <script is:inline>
+      // Pick the theme before first paint: saved choice, else the device setting.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a href={home} aria-label={`${site.name}, home`}><Logo id="hdr" size={44} /></a>
+        <nav aria-label="Main">
+          <a href={`${home}#services`}>Services</a>
+          <a href={`${home}#manufacturing`}>Manufacturing</a>
+          <a href={`${home}#lab`}>Lab</a>
+          <a href={`${home}#company`}>Company</a>
+        </nav>
+        <div class="actions">
+          <ThemeToggle />
+          <a class="btn btn-invert cta" href={`${home}#contact`}>Book a strategy call</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span class="foot-brand"><Logo id="ftr" size={26} wordmark={false} />© {new Date().getFullYear()} {site.name} · Ahmedabad, India</span>
+        <nav aria-label="Footer">
+          <a href={`${home}#services`}>Services</a>
+          <a href={`${home}#manufacturing`}>Manufacturing</a>
+          <a href={`${home}#lab`}>Lab</a>
+          <a href={`${home}#contact`}>Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // Fade sections in as they scroll into view.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; }
+  .top {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+  nav { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+  nav a { color: var(--muted); transition: color 0.2s ease; }
+  nav a:hover { color: var(--text); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .cta { min-height: 44px; padding: 0 18px; font-size: 14px; }
+  @media (max-width: 920px) { .top nav { display: none; } }
+  @media (max-width: 520px) { .cta { display: none; } }
+
+  .foot { border-top: 1px solid var(--border); margin-top: 0; }
+  .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--dim); }
+  .foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+  .foot nav { gap: 24px; font-size: 14px; flex-wrap: wrap; }
+</style>

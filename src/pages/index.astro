@@ -1,0 +1,362 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { site } from "../site.config";
+
+const lab = (await getCollection("lab")).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
+
+const services = [
+  { tag: "01 / Adopt", title: "AI Adoption Consulting", text: "Find where AI pays off in your company. Use-case discovery, ROI roadmap, data readiness and governance." },
+  { tag: "02 / Build", title: "AI Agent Development", text: "Custom agents and LLM apps that plug into your ERP, email, documents and machines, with people in the loop." },
+  { tag: "03 / Engineer", title: "Development Consulting", text: "Senior engineering for data platforms, Spark and Databricks pipelines, and Java and Python systems." },
+  { tag: "04 / Enable", title: "Training & Upskilling", text: "Hands-on programs in AI/ML, GenAI, agents, data engineering, Java and Python for teams and campuses." },
+];
+
+const useCases = [
+  { tag: "Vision AI", title: "Visual quality inspection", text: "Spot defects from camera feeds and log them against the batch automatically." },
+  { tag: "Sensors + ML", title: "Predictive maintenance", text: "Read machine data, predict failures and open maintenance tickets before breakdowns." },
+  { tag: "Planning agent", title: "Production scheduling assistant", text: "Rebuild the plan when orders, materials or machines change, and explain the trade-offs." },
+  { tag: "Document agent", title: "PO, invoice & GRN automation", text: "Extract, match and post documents to your ERP. People review only the exceptions." },
+  { tag: "Knowledge copilot", title: "SOP & machine-manual assistant", text: "Operators ask in plain language, in English, Hindi or Gujarati, and get answers from your own manuals." },
+  { tag: "Compliance agent", title: "Export & compliance reporting", text: "Collect supplier and production data for audits and export rules such as EU CBAM." },
+];
+
+const steps = [
+  { n: "Step 1", title: "Discover", text: "Map your processes and pick the use case with the clearest payback." },
+  { n: "Step 2", title: "Pilot", text: "Build a working agent on your data and measure it against today's process." },
+  { n: "Step 3", title: "Deploy", text: "Integrate with your systems, secure it and monitor it in production." },
+  { n: "Step 4", title: "Enable", text: "Train your team to run, improve and extend it on their own." },
+];
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero grid-bg">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="pill"><span class="pill-tag">NEW</span>Agent development for manufacturers</span>
+        <h1 class="display hero-title">
+          Put AI agents to work across your
+          <span class="sr-only">business.</span>
+          <span class="rotator" aria-hidden="true"><span data-rotate>business.</span></span>
+        </h1>
+        <p class="lead hero-lead">Goyam designs, builds and deploys AI agents that automate real operations, from shop-floor quality checks to back-office paperwork, and trains your teams to run them.</p>
+        <div class="row">
+          <a class="btn btn-accent" href="#contact">Book an AI strategy call →</a>
+          <a class="btn btn-ghost" href="#manufacturing">See use cases</a>
+        </div>
+        <div class="facts">
+          <span><b>15+ yrs</b> engineering</span>
+          <span><b>5,000+ hrs</b> training delivered</span>
+          <span><b>Since 2018</b></span>
+        </div>
+      </div>
+
+      <figure class="console-wrap">
+        <div class="console" role="img" aria-label="Example: an AI agent processing purchase orders, matching them to the ERP and flagging two price mismatches for a person to review.">
+          <div class="console-head">
+            <span class="mono">agent://purchase-order-intake</span>
+            <span class="running"><span class="dot"></span>Running</span>
+          </div>
+          <div class="console-body">
+            <div class="step s1"><span class="ok">✓</span><span>Read 14 purchase orders from email and PDF</span><span class="mono t">00:42</span></div>
+            <div class="step s2"><span class="ok">✓</span><span>Matched line items against ERP price list</span><span class="mono t">01:10</span></div>
+            <div class="step s3 warn"><span>!</span><span>Flagged 2 price mismatches for buyer review</span></div>
+            <div class="step s4 pending"><span>◌</span><span>Drafting supplier confirmations<span class="caret"></span></span></div>
+          </div>
+          <div class="console-foot"><span>Human approval before sending</span><span class="mono">ERP · Email · PDF</span></div>
+        </div>
+        <figcaption>Illustrative agent workflow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients">
+    <div class="wrap clients-in">
+      <span class="eyebrow muted-eyebrow">Engineering &amp; training delivered for</span>
+      {site.clients.map((c) => <span class="client">{c}</span>)}
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="split-head reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">What we do</span>
+          <h2 class="display h2">From AI strategy to agents in production.</h2>
+        </div>
+        <p class="lead" style="max-width:400px">One partner for the whole journey: find the use case, build it, roll it out, and make your people confident using it.</p>
+      </div>
+      <div class="services">
+        {services.map((s) => (
+          <article class="card svc reveal">
+            <span class="mono svc-tag">{s.tag}</span>
+            <h3 class="display svc-title">{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MANUFACTURING -->
+  <section id="manufacturing" class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Manufacturing AI</span>
+        <h2 class="display h2">Built for the shop floor, not just the boardroom.</h2>
+        <p class="lead">Agents that work alongside your planners, quality teams and buyers. Start with one process, prove the value, then scale.</p>
+      </div>
+      <div class="usecases reveal">
+        {useCases.map((u) => (
+          <article class="uc">
+            <span class="mono uc-tag">{u.tag}</span>
+            <h3 class="display uc-title">{u.title}</h3>
+            <p class="muted">{u.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="muted note">Not in manufacturing? We build agents for finance, HR, sales operations and support too.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How we work</span>
+        <h2 class="display h2">A working pilot on your real data, fast.</h2>
+      </div>
+      <ol class="steps reveal">
+        {steps.map((s, i) => (
+          <li class={i === 0 ? "first" : ""}>
+            <span class="mono step-n">{s.n}</span>
+            <h3 class="display step-title">{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section id="lab" class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Goyam Lab</span>
+        <h2 class="display h2">Products we're building.</h2>
+      </div>
+      <div class="lab">
+        {lab.map((p) => (
+          <a class={`lab-card reveal ${p.data.featured ? "featured" : "card"}`} href={`${base}lab/${p.id}/`}>
+            <span class={`status ${p.data.status === "Live" || p.data.status === "Live pilot" ? "live" : ""}`}>
+              {(p.data.status === "Live" || p.data.status === "Live pilot") && <span class="dot"></span>}{p.data.status}
+            </span>
+            <h3 class="display lab-title">{p.data.title}</h3>
+            <p class="lab-sum">{p.data.tagline}. {p.data.summary}</p>
+            <div class="lab-foot">
+              <span class="chips">{p.data.stack.map((t) => <span class="chip mono">{t}</span>)}</span>
+              <span class="lab-link">{p.data.cta ?? "Read more"} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPANY -->
+  <section id="company" class="section">
+    <div class="wrap company">
+      <div class="company-copy reveal">
+        <span class="eyebrow">Company</span>
+        <h2 class="display h2">Engineers first. Since 2018.</h2>
+        <p class="lead">Goyam began as a technology training company in Ahmedabad. Years of teaching engineers at universities and global IT companies taught us what makes technology stick inside an organisation. Today we use that to help companies adopt AI that actually gets used.</p>
+      </div>
+      <div class="people">
+        <article class="card person reveal">
+          <span class="avatar">DP</span>
+          <div>
+            <h3 class="display person-name">Dhruvik Parikh</h3>
+            <span class="role">Principal AI Consultant</span>
+            <p class="muted small">15+ years across Java, Python, data engineering and AI/ML. 5,000+ hours training engineers and learners, from Purdue University, Dell and Mphasis to individual professionals and students.</p>
+          </div>
+        </article>
+        <article class="card person reveal">
+          <span class="avatar">VP</span>
+          <div>
+            <h3 class="display person-name">Varsha Parikh</h3>
+            <span class="role">Founder</span>
+            <p class="muted small">Founded Goyam Consultancy Service in 2018.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="wrap">
+      <div class="contact grid-bg reveal">
+        <div class="contact-copy">
+          <h2 class="display h2">Got a process that eats hours every week?</h2>
+          <p class="lead">Tell us about it. We'll tell you honestly whether an agent can take it over, and what it would take.</p>
+          <ul class="contact-list">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp · {site.phone}</a></li>
+            <li class="muted">{site.address.full}</li>
+          </ul>
+        </div>
+        <form class="card form" id="contact-form">
+          <label>Name<input name="name" type="text" autocomplete="name" required /></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Company<input name="company" type="text" autocomplete="organization" /></label>
+          <label>What would you like to automate or learn?<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn-accent" type="submit">Send →</button>
+          <p class="muted small form-note">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ email: site.email }}>
+  // Contact form: compose an email (no server needed on GitHub Pages).
+  document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `Enquiry from ${f.get("name")}${f.get("company") ? ` (${f.get("company")})` : ""}`;
+    const body = `${f.get("message")}\n\n— ${f.get("name")}\n${f.get("email")}${f.get("company") ? `\n${f.get("company")}` : ""}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  // Hero word rotator.
+  const el = document.querySelector("[data-rotate]");
+  const words = ["factory.", "finance team.", "supply chain.", "back office.", "business."];
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (el && !still) {
+    let i = 0;
+    setInterval(() => {
+      el.classList.add("out");
+      setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 280);
+    }, 2400);
+  }
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Hero */
+  .hero { border-bottom: 1px solid var(--border); }
+  .hero-in { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+  .hero-copy { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 999px; padding: 6px 14px 6px 7px; font-size: 13px; color: var(--muted); }
+  .pill-tag { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 3px 9px; font-weight: 600; font-size: 12px; }
+  .hero-title { font-size: clamp(44px, 6.2vw, 82px); line-height: 0.98; letter-spacing: -0.045em; }
+  .rotator { display: inline-block; position: relative; }
+  .rotator span { display: inline-block; transition: opacity 0.28s ease, transform 0.28s ease; background: var(--accent); color: var(--accent-ink); padding: 0 0.14em; border-radius: 0.12em; }
+  .rotator span:global(.out) { opacity: 0; transform: translateY(0.25em); }
+  .hero-lead { font-size: 20px; max-width: 600px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 8px; font-size: 14px; color: var(--dim); }
+  .facts b { color: var(--text); font-weight: 600; }
+
+  /* Console is always dark, like a terminal */
+  .console-wrap { flex: 1 1 400px; min-width: 0; max-width: 500px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .console { background: #0E1117; color: #E2E8F0; border: 1px solid #2A3342; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .console-head, .console-foot { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; font-size: 13px; color: #A3ACBA; }
+  .console-head { border-bottom: 1px solid #1F2633; color: #C9D1DC; }
+  .console-foot { border-top: 1px solid #1F2633; }
+  .console-foot .mono { color: #8A94A4; }
+  .running { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #C8FF3D; }
+  .running .dot { width: 7px; height: 7px; border-radius: 50%; background: #C8FF3D; animation: pulse 1.6s ease-in-out infinite; }
+  .console-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; background: #131823; border-radius: 12px; padding: 12px 14px; opacity: 0; animation: rise 0.5s ease forwards; }
+  .step span:nth-child(2) { flex: 1; }
+  .step .ok { color: #C8FF3D; font-weight: 700; }
+  .step .t { font-size: 12px; color: #8A94A4; }
+  .step.warn { background: #1C1A10; border: 1px solid #4A4320; color: #FDE68A; }
+  .step.warn > span:first-child { color: #FACC15; font-weight: 700; }
+  .step.pending { background: transparent; border: 1px dashed #2A3342; color: #A3ACBA; }
+  .s1 { animation-delay: 0.3s; } .s2 { animation-delay: 0.9s; } .s3 { animation-delay: 1.5s; } .s4 { animation-delay: 2.1s; }
+  .caret { display: inline-block; width: 7px; height: 14px; margin-left: 4px; vertical-align: -2px; background: #A3ACBA; animation: blink 1s steps(2) infinite; }
+  figcaption { font-size: 12px; color: var(--dim); text-align: right; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .step { opacity: 1; } }
+
+  /* Clients */
+  .clients { border-bottom: 1px solid var(--border); }
+  .clients-in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 44px; padding-top: 30px; padding-bottom: 30px; }
+  .muted-eyebrow { color: var(--dim); font-size: 12px; }
+  .client { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 20px; color: var(--muted); }
+
+  /* Services */
+  .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 52px; }
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .svc { padding: 32px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s ease, border-color 0.2s ease; }
+  .svc:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+  .svc-tag { font-size: 13px; color: var(--accent-text); }
+  .svc-title { font-size: 24px; letter-spacing: -0.02em; }
+
+  /* Use cases: hairline grid */
+  .usecases { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+  .uc { background: var(--bg); padding: 36px; display: flex; flex-direction: column; gap: 12px; transition: background-color 0.2s ease; }
+  .uc:hover { background: var(--surface); }
+  .uc-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); }
+  .uc-title { font-size: 22px; letter-spacing: -0.02em; }
+  .note { margin-top: 24px; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .steps li { border-top: 2px solid var(--border-strong); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .steps li.first { border-top-color: var(--accent); }
+  .step-n { font-size: 13px; text-transform: uppercase; color: var(--dim); }
+  .step-title { font-size: 22px; letter-spacing: -0.02em; }
+
+  /* Lab */
+  .lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .lab-card { border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 20px; min-height: 340px; transition: transform 0.2s ease; }
+  .lab-card:hover { transform: translateY(-4px); }
+  .lab-card.featured { background: var(--accent); color: var(--accent-ink); }
+  .status { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 5px 12px; }
+  .card .status { color: var(--muted); border-color: var(--border-strong); }
+  .card .status.live { color: var(--accent-text); }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .lab-title { font-size: 40px; }
+  .lab-sum { font-size: 17px; line-height: 1.55; max-width: 480px; }
+  .card .lab-sum { color: var(--muted); }
+  .featured .lab-sum { color: #1A2008; }
+  .lab-foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 12px; border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 10px; color: var(--muted); }
+  .featured .chip { border-color: rgba(7, 9, 13, 0.35); color: #1A2008; }
+  .lab-link { font-weight: 600; }
+  .card .lab-link { color: var(--accent-text); }
+  .featured .lab-link { background: #07090D; color: #F5F7FA; padding: 12px 20px; border-radius: 999px; }
+
+  /* Company */
+  .company { display: flex; flex-wrap: wrap; gap: 56px; }
+  .company-copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .people { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .person { padding: 28px; display: flex; gap: 20px; align-items: center; }
+  .avatar { flex: 0 0 72px; height: 72px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 22px; color: var(--muted); }
+  .person-name { font-size: 22px; letter-spacing: -0.02em; }
+  .role { display: block; margin: 4px 0 6px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+  .small { font-size: 14px; line-height: 1.55; }
+
+  /* Contact */
+  .contact-section { padding-bottom: 120px; }
+  .contact { border: 1px solid var(--border-strong); border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 56px; background-color: var(--surface-2); }
+  .contact-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .contact-list { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+  .contact-list a:hover { color: var(--accent-text); }
+  .form { flex: 1 1 400px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .form input, .form textarea { font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px; padding: 13px 14px; resize: vertical; }
+  .form input:focus, .form textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+  .form .btn { justify-content: center; border: none; font-family: inherit; }
+  .form-note { text-align: center; }
+</style>
