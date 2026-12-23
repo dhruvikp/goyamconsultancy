@@ -1,0 +1,49 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import DocLink from "../../components/DocLink.astro";
+import { worklume as facts, isPlaceholder } from "../../worklume.config";
+import { site } from "../../site.config";
+const rules = [
+  ["Always disclosed", "Every office has a signed policy and a visible tray icon on each PC. There is no silent mode."],
+  ["Never captured", "Keystroke content, passwords, clipboard, webcam, microphone or message contents."],
+  ["Live views are announced", "If an owner looks at a PC live, the employee sees a notice, and it is written to the audit log."],
+  ["Every view is logged", "Each time an owner views a screenshot or a timeline, it is written to the audit log."],
+  ["Private sites are blurred", "Banking, personal email, personal WhatsApp and health sites are blurred before storage."],
+  ["Personal breaks", "Employees can take a logged personal break with no screenshots."],
+  ["No check-in, no screenshots", "No screenshots are taken while nobody is checked in at a PC."],
+  ["Limited storage time", "Screenshots are kept 90 days and activity summaries 2 years, and each firm can shorten both."],
+  ["Office devices only", "Never personal phones or laptops."],
+  ["Employees see their own data", "“My Day” shows it exactly as the owner sees it."],
+  ["Firms are kept apart", "Each firm's data is kept separate. No report, cache, log or AI request ever mixes two firms."],
+  ["Support needs permission", "Our support team can see a firm's people and PCs only while that firm's owner has switched on support access, and each view is written to that firm's audit log. We never see screenshots, window titles, websites or activity."],
+  ["ID numbers removed", "Client ID numbers such as Aadhaar are removed from window titles before storage."],
+  ["Deleted when you leave", "When a firm leaves, its data is deleted and the owner gets a deletion receipt."],
+];
+---
+<Worklume title="Worklume privacy rules" description="The 14 privacy rules built into Worklume: what it records, what it never captures, who can see it and when it is deleted.">
+  <section class="wrap wl-page">
+    <h1 class="display">Privacy rules we never break</h1>
+    <p class="lead">These 14 rules are fixed in the product.</p>
+    <ol class="rules">
+      {rules.map(([t, d]) => <li><div><h2 class="display">{t}</h2><p>{d}</p></div></li>)}
+    </ol>
+    <div class="wl-next">
+      <div>
+        <h2 class="display">Questions about data?</h2>
+        <p>Write to {isPlaceholder(facts.privacyEmail) ? facts.privacyEmail : <a class="link" href={`mailto:${facts.privacyEmail ?? site.email}?subject=Worklume%20privacy`}>{facts.privacyEmail ?? site.email}</a>}.</p>
+        <p><a class="link" href={`${import.meta.env.BASE_URL}worklume/security/`}>Security, DPDP and the choice of cloud or your own server</a></p>
+        {facts.policyPdf && <p><DocLink label="Download sample employee policy" href={facts.policyPdf} /></p>}
+      </div>
+      <a class="btn btn-ghost" href={`${import.meta.env.BASE_URL}worklume/for-employees/`}>Read the page for your team</a>
+    </div>
+  </section>
+</Worklume>
+
+<style>
+  .rules { list-style: none; counter-reset: r; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .rules li { counter-increment: r; display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid var(--border-strong); }
+  .rules li::before { content: counter(r); flex: 0 0 32px; font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 22px; color: var(--accent-text); }
+  .rules h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .rules p { color: var(--muted); }
+  @media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+</style>

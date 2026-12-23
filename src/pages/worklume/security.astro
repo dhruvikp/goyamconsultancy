@@ -1,0 +1,110 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import DocLink from "../../components/DocLink.astro";
+import { worklume as facts } from "../../worklume.config";
+const root = `${import.meta.env.BASE_URL}worklume/`;
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+// Only claims from the brief, part 6A. Do not add to this list without the owner's confirmation.
+const claims = [
+  ["Kept in India", "Cloud data is hosted in AWS Mumbai."],
+  ["Encrypted", "In transit (HTTPS/TLS) and at rest (encrypted server disks and encrypted screenshot storage)."],
+  ["Blurred on the PC first", "Banking, personal email, personal WhatsApp and health sites are blurred on the employee's PC, before anything is uploaded."],
+  ["Each firm walled off", "Every row in the database belongs to one firm, and the database itself refuses to show one firm's data to another (row-level security)."],
+  ...(facts.deviceCertificates ? [["Each PC proves who it is", "Every office PC gets its own certificate when it is set up, and the server accepts data only from enrolled PCs."]] : []),
+  ["We can't look", "Our team never sees screenshots, window titles, websites or activity. Support can see your people and PCs only while you switch on support access, and each view goes into your audit log."],
+  ["Every view logged", "Every time anyone in your firm opens a screenshot or a timeline, it's recorded."],
+  ["Backed up nightly", "Backups are locked against deletion for 30 days."],
+  ["Deleted when you leave", "Your data is erased, and you get a deletion receipt."],
+];
+const duties = [
+  ["Shares the notice and gets each employee's signed consent, using our ready-made policy", "Processes data only on your instructions, under a data processing agreement"],
+  ["Answers employees' questions and requests, helped by My Day, where each employee sees their own data", "Keeps data secure and tells you quickly about any breach"],
+  ["Decides how long data is kept (defaults: screenshots 90 days, summaries 2 years)", "Deletes data when you ask, or when you leave, with a receipt"],
+];
+const choice = [
+  ["Where data is stored", "AWS Mumbai, India", "On a server in your office; nothing leaves the building"],
+  ["Setup", "Ready in a day", "We install it with you remotely"],
+  ["Updates and backups", "Done by us", "Updates from us; backups are your firm's responsibility (we help you set them up)"],
+  ["Works without internet", "Needs internet", "Keeps working on the office network, even when the internet is down"],
+  ["Access from outside the office", "Yes, from anywhere", "Only in the office, unless you set up remote access"],
+  ["Price", `From ${inr(facts.plans[0].yearly)} / year`, `From ${inr(facts.onPrem[0].yearly)} / year + ${inr(facts.onPremInstall)} installation`],
+  ["Best for", "Most firms", "Firms that want full control, or whose clients ask where data is kept"],
+];
+---
+<Worklume title="Worklume security, DPDP and where your data lives" description="How Worklume protects your firm's data, how it is built for India's DPDP Act, and the choice between our cloud in India and your own office server.">
+  <div class="wrap wl-page">
+    <h1 class="display">Your data, protected. Your choice where it lives.</h1>
+
+    <section>
+      <h2 class="display h2">How we protect your data</h2>
+      <p class="sub">In Worklume Cloud.</p>
+      <dl class="claims">
+        {claims.map(([t, d]) => <div><dt class="display">{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="display h2">Built for India's DPDP Act</h2>
+      <p class="lead">India's Digital Personal Data Protection Act sets clear duties for anyone handling employees' personal data. The main duties apply from May 2027. Worklume is built so your firm can meet them easily.</p>
+      <table class="duties">
+        <thead><tr><th scope="col">Your firm <span>the data fiduciary</span></th><th scope="col">Worklume <span>the data processor, in the cloud</span></th></tr></thead>
+        <tbody>{duties.map(([a, b]) => <tr><td data-l="Your firm">{a}</td><td data-l="Worklume">{b}</td></tr>)}</tbody>
+      </table>
+      <p class="plain">There is no “DPDP certificate”. Be careful of anyone who offers one.</p>
+      <div class="docs">
+        <DocLink label="Download sample employee policy" href={facts.policyPdf} />
+        <DocLink label="Data processing agreement" href={facts.dpaPdf} />
+      </div>
+    </section>
+
+    <section id="choose">
+      <h2 class="display h2">Choose where your data lives</h2>
+      <table class="choice">
+        <thead><tr><td></td><th scope="col">Worklume Cloud</th><th scope="col">Your own office server</th></tr></thead>
+        <tbody>{choice.map(([k, a, b]) => <tr><th scope="row">{k}</th><td data-l="Cloud">{a}</td><td data-l="Own server">{b}</td></tr>)}</tbody>
+      </table>
+      {import.meta.env.DEV && <p class="todo">[Owner: confirm “keeps working when the internet is down” and “only in the office” match your on-prem installs]</p>}
+      <a class="btn btn-accent" href={`${root}pilot/`}>Apply for the free pilot</a>
+      <p class="under">Cloud or your own server.</p>
+    </section>
+  </div>
+</Worklume>
+
+<style>
+  section { margin-top: 96px; scroll-margin-top: 100px; }
+  h1 + section { margin-top: 72px; }
+  .sub { margin-top: 12px; color: var(--muted); font-size: 18px; }
+  .lead { margin-top: 18px; max-width: 760px; }
+
+  .claims { margin: 36px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .claims div { padding: 22px 0 24px; border-top: 1px solid var(--border-strong); }
+  dt { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+  dd { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+
+  table { width: 100%; margin-top: 36px; border-collapse: collapse; table-layout: fixed; }
+  th, table td { text-align: left; vertical-align: top; padding: 18px 24px; border-bottom: 1px solid var(--border-strong); color: var(--muted); font-weight: 400; }
+  thead th { color: var(--text); font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+  thead span { display: block; margin-top: 2px; font-family: "Inter", sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .duties td:first-child, .duties th:first-child { background: var(--surface-2); }
+  .choice tbody th { padding-left: 0; color: var(--text); font-weight: 600; }
+  .choice td:last-child, .choice thead th:last-child { background: var(--surface-2); }
+
+  .plain { margin-top: 28px; font-size: 20px; font-weight: 600; }
+  .docs { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .btn { margin-top: 32px; }
+  .under { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .todo { display: inline-block; margin-top: 20px; padding: 6px 12px; border: 1px dashed var(--amber); border-radius: 8px; color: var(--muted); font-size: 14px; }
+  .todo + .btn { display: flex; width: max-content; }
+
+  @media (max-width: 720px) {
+    section { margin-top: 68px; }
+    .claims { grid-template-columns: 1fr; }
+    thead { display: none; }
+    table, tbody, tr, .choice tbody th, table td { display: block; }
+    tr { padding: 18px 0; border-top: 1px solid var(--border-strong); }
+    .choice tbody th { padding: 0 0 8px; border: 0; }
+    table td { border: 0; padding: 10px 14px; border-radius: 8px; }
+    td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 600; color: var(--text); }
+  }
+</style>

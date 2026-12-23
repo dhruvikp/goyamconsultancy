@@ -4,10 +4,23 @@ import Logo from "../components/Logo.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { site } from "../site.config";
 
-interface Props { title?: string; description?: string }
+interface Props {
+  title?: string;
+  description?: string;
+  brand?: "worklume";        // switches the colour tokens in global.css
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  jsonLd?: object[];         // extra structured data for this page
+}
 const {
   title = `${site.name} — AI Agents, Consulting & Training`,
   description = site.description,
+  brand,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = "/og.png",
+  jsonLd = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = import.meta.env.BASE_URL;
@@ -32,22 +45,32 @@ const orgJsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-brand={brand}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#07090D" />
+    {brand === "worklume" ? (
+      <>
+        <link rel="icon" href="/worklume/favicon-32x32.png" sizes="32x32" type="image/png" />
+        <link rel="apple-touch-icon" href="/worklume/apple-touch-icon-180x180.png" />
+        <meta name="theme-color" content="#0F172A" />
+      </>
+    ) : (
+      <>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#07090D" />
+      </>
+    )}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,15 +87,18 @@ const orgJsonLd = {
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <slot name="header">
     <header class="top">
       <div class="wrap bar">
         <a href={home} aria-label={`${site.name}, home`}><Logo id="hdr" size={44} /></a>
         <nav aria-label="Main">
           <a href={`${home}#services`}>Services</a>
           <a href={`${home}#manufacturing`}>Manufacturing</a>
+          <a href={`${home}worklume/`}>Worklume</a>
           <a href={`${home}#lab`}>Lab</a>
           <a href={`${home}#company`}>Company</a>
         </nav>
@@ -82,20 +108,24 @@ const orgJsonLd = {
         </div>
       </div>
     </header>
+    </slot>
 
     <main id="main"><slot /></main>
 
+    <slot name="footer">
     <footer class="foot">
       <div class="wrap foot-in">
         <span class="foot-brand"><Logo id="ftr" size={26} wordmark={false} />© {new Date().getFullYear()} {site.name} · Ahmedabad, India</span>
         <nav aria-label="Footer">
           <a href={`${home}#services`}>Services</a>
           <a href={`${home}#manufacturing`}>Manufacturing</a>
+          <a href={`${home}worklume/`}>Worklume</a>
           <a href={`${home}#lab`}>Lab</a>
           <a href={`${home}#contact`}>Contact</a>
         </nav>
       </div>
     </footer>
+    </slot>
 
     <script>
       // Fade sections in as they scroll into view.

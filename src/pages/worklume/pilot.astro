@@ -1,0 +1,116 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import { worklume as facts } from "../../worklume.config";
+import { site } from "../../site.config";
+const root = `${import.meta.env.BASE_URL}worklume/`;
+const billing = ["Fixed fee", "Retainer", "Per return", "Hourly"];
+const work = ["Income tax", "GST", "TDS", "Audit", "Accounting/bookkeeping", "ROC", "Other"];
+---
+<Worklume title="Apply for the free 60-day Worklume pilot" description="For CA firms in India with 8 to 50 staff on Windows office PCs. 60 days free, no card, with help to set up and two review calls.">
+  <section class="wrap wl-page">
+    <h1 class="display">Apply for the free 60-day pilot</h1>
+    <p class="lead">Tell us about your firm. It takes about two minutes.</p>
+    <div class="cols">
+      <form id="pilot" class="card">
+        <div class="pair">
+          <label>Your name<input name="Name" autocomplete="name" required /></label>
+          <label>Firm name<input name="Firm" autocomplete="organization" required /></label>
+          <label>City<input name="City" autocomplete="address-level2" required /></label>
+          <label>Your role<select name="Role" required><option value="">Choose</option><option>Proprietor</option><option>Partner</option><option>Manager</option><option>Other</option></select></label>
+          <label>Staff, including articles<select name="Staff" required><option value="">Choose</option><option>1–7</option><option>8–15</option><option>16–25</option><option>26–50</option><option>50+</option></select></label>
+          <label>Windows PCs in the office<input name="Windows PCs" type="number" min="1" inputmode="numeric" required /></label>
+          <label>Mobile (WhatsApp)<input name="Mobile" type="tel" autocomplete="tel" placeholder="+91" pattern="[+0-9 \-]{10,16}" title="A 10-digit mobile number, with or without +91" required /></label>
+          <label>Email<input name="Email" type="email" autocomplete="email" required /></label>
+        </div>
+        <fieldset id="billing"><legend>How do you bill most clients?</legend>
+          {billing.map((b) => <label class="pick"><input type="checkbox" name="Billing" value={b} />{b}</label>)}
+        </fieldset>
+        <fieldset><legend>Main work <span>(optional)</span></legend>
+          {work.map((b) => <label class="pick"><input type="checkbox" name="Main work" value={b} />{b}</label>)}
+        </fieldset>
+        <label>What do you use today for tasks and billing? (optional)<select name="Uses today"><option value="">Choose</option><option>Excel</option><option>Tally</option><option>Practice software</option><option>Paper/WhatsApp</option><option>Other</option></select></label>
+        <label>Where should your data live?<select name="Data location" required><option value="">Choose</option><option>Worklume Cloud (India)</option><option>Our own office server</option><option>Not sure yet</option></select></label>
+        <label>Biggest headache right now (optional)<textarea name="Headache" rows="3"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required /><span>I agree to be contacted about the Worklume pilot.</span></label>
+        <div class="send">
+          <button class="btn btn-accent" type="submit" value="whatsapp">Apply on WhatsApp</button>
+          <button class="btn btn-ghost" type="submit" value="email">Apply by email</button>
+        </div>
+        <p class="note" id="pilot-msg" role="status">Opens WhatsApp or your email app with your answers filled in. You press send.</p>
+      </form>
+
+      <aside>
+        <h2 class="display">What you get</h2>
+        <ul>
+          <li>60 days free, no card</li>
+          <li>Help with setup</li>
+          <li>Review calls at day 30 and day 60, where we show you your numbers</li>
+        </ul>
+        <h2 class="display">What we ask</h2>
+        <ul>
+          <li>Install it on your office PCs</li>
+          <li>Share the <a class="link" href={`${root}for-employees/`}>employee page</a> and policy with your staff</li>
+          <li>Import your clients and fees</li>
+          <li>Give 30 minutes of feedback at each review</li>
+        </ul>
+        <h2 class="display">At the end</h2>
+        <p>Choose a plan or stop. If you stop, all data is deleted and you get a receipt.</p>
+        <p class="who">For CA firms in India with 8 to 50 staff on Windows office PCs.{facts.pilotPlaces && ` ${facts.pilotPlaces}`}</p>
+      </aside>
+    </div>
+  </section>
+</Worklume>
+
+<script define:vars={{ email: site.email, whatsapp: site.whatsapp, reply: facts.replyWithin }}>
+  // No server on GitHub Pages: hand the answers to WhatsApp or the visitor's email app.
+  const form = document.getElementById("pilot");
+  const boxes = [...form.querySelectorAll('[name="Billing"]')];
+  const checkBilling = () => boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : "Choose at least one way you bill clients.");
+  boxes.forEach((b) => b.addEventListener("change", checkBilling));
+  checkBilling();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    data.delete("consent");
+    const lines = [...new Set(data.keys())]
+      .map((k) => [k, data.getAll(k).filter(Boolean).join(", ")])
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${v}`);
+    const body = ["Worklume pilot application", "", ...lines, "", "I agree to be contacted about the Worklume pilot."].join("\n");
+    const byEmail = e.submitter?.value === "email";
+    const when = reply ? ` within ${reply}` : "";
+    document.getElementById("pilot-msg").textContent =
+      `One last step: press send in ${byEmail ? "your email app" : "WhatsApp"}. Once it reaches us, we'll contact you on WhatsApp${when}. Nothing opened? Write to ${email}.`;
+    if (byEmail) window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Worklume pilot: ${data.get("Firm")}`)}&body=${encodeURIComponent(body)}`;
+    else window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+  });
+</script>
+
+<style>
+  .cols { margin-top: 44px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px 64px; align-items: start; }
+  .cols > * { min-width: 0; }
+  form { padding: clamp(20px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 22px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 500; color: var(--muted); min-width: 0; }
+  input:not([type="checkbox"]), select, textarea { font: inherit; font-size: 16px; width: 100%; min-height: 48px; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px 13px; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px; }
+  legend { font-size: 14px; font-weight: 500; color: var(--muted); padding: 0 0 9px; }
+  input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); flex: none; }
+  .pick { flex-direction: row; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); cursor: pointer; }
+  .pick:has(:checked) { border-color: var(--teal); background: var(--surface-2); }
+  .consent { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--text); }
+  .send { display: flex; flex-wrap: wrap; gap: 12px; }
+  .send .btn { font-family: inherit; }
+  .btn-ghost { background: transparent; }
+  .note { font-size: 14px; color: var(--muted); }
+  aside h2 { font-size: 22px; letter-spacing: -0.02em; margin: 28px 0 10px; }
+  aside h2:first-child { margin-top: 0; }
+  aside ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+  aside { color: var(--muted); }
+  .who { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-strong); font-weight: 500; color: var(--text); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .send .btn { width: 100%; justify-content: center; } }
+</style>

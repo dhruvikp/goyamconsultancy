@@ -1,0 +1,14 @@
+---
+// Link to a document the owner supplies. Until then: a marked placeholder in the draft,
+// and nothing at all in the published build (see src/worklume.config.ts).
+import { isPlaceholder } from "../worklume.config";
+interface Props { label: string; href: string | null }
+const { label, href } = Astro.props;
+---
+{href && (isPlaceholder(href)
+  ? <span class="todo">{label} {href}</span>
+  : <a class="doc" href={href}>{label}</a>)}
+<style>
+  .doc { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .todo { display: inline-block; padding: 6px 12px; border: 1px dashed var(--amber); border-radius: 8px; color: var(--muted); font-size: 14px; }
+</style>

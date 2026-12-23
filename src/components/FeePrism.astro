@@ -1,0 +1,69 @@
+---
+// Hero visual: one flat fee goes into the Worklume prism and comes out as where the hours went.
+// Example figures only: 82 hours at ₹1,200 an hour = ₹98,400 against a ₹60,000 fee.
+import WorklumeLogo from "./WorklumeLogo.astro";
+const rate = 1200;
+const fee = 60000;
+const parts = [
+  { name: "Returns and audit work", hours: 40 },
+  { name: "Weekly phone calls", hours: 18 },
+  { name: "Three rounds of revisions", hours: 14 },
+  { name: "Chasing late papers", hours: 10 },
+];
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const hours = parts.reduce((t, p) => t + p.hours, 0);
+const effort = hours * rate;
+let sum = 0;
+const rays = parts.map((p) => {
+  const a = sum / hours; sum += p.hours; const b = sum / hours;
+  const top = (f: number) => 40 + 20 * f;
+  return { ...p, share: b - a, points: `${top(a)},0 ${top(b)},0 ${100 * b},40 ${100 * a},40` };
+});
+const covered = (fee / effort) * 100;
+---
+<figure class="prism">
+  <div class="fee"><span>Client B pays a fixed fee of</span><b class="display">{inr(fee)}</b><span>a year. Looks fine.</span></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="mark"><WorklumeLogo icon height={118} /></div>
+  <svg class="fan" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+    {rays.map((r, i) => <polygon points={r.points} style={`fill:var(--ray-${i + 1})`} />)}
+  </svg>
+  <div class="bar" aria-hidden="true">
+    {rays.map((r, i) => <span style={`width:${r.share * 100}%;background:var(--ray-${i + 1})`}></span>)}
+  </div>
+  <div class="cover">
+    <span class="paid" style={`width:${covered}%`}>Fee covers this</span>
+    <span class="unpaid">{inr(effort - fee)} lost</span>
+  </div>
+  <ul class="parts">
+    {rays.map((r, i) => (
+      <li><i style={`background:var(--ray-${i + 1})`}></i><span>{r.name}</span><span class="h">{r.hours} h</span><span class="m">{inr(r.hours * rate)}</span></li>
+    ))}
+    <li class="total"><i></i><span>What the work was worth</span><span class="h">{hours} h</span><span class="m">{inr(effort)}</span></li>
+  </ul>
+  <figcaption>Example, with time valued at {inr(rate)} an hour.</figcaption>
+</figure>
+
+<style>
+  .prism { margin: 0; display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .fee { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 8px; padding: 12px 22px; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); font-size: 15px; color: var(--muted); text-align: center; }
+  .fee b { font-size: 26px; color: var(--text); letter-spacing: -0.02em; }
+  .beam { width: 6px; height: 52px; background: linear-gradient(var(--border-strong), var(--amber)); transform-origin: top; animation: beam 0.5s 0.2s ease-in both; }
+  .mark { position: relative; z-index: 1; margin-top: -4px; }
+  .fan { width: 100%; height: 104px; margin-top: -24px; opacity: 0.42; animation: fan 0.8s 0.7s ease-out both; }
+  .bar { display: flex; width: 100%; height: 34px; border-radius: 0 0 6px 6px; overflow: hidden; animation: show 0.4s 1.3s both; }
+  .cover { display: flex; width: 100%; margin-top: 8px; font-size: 14px; font-weight: 600; animation: show 0.5s 1.8s both; }
+  .cover span { padding: 9px 12px; white-space: nowrap; }
+  .paid { border: 1px solid var(--border-strong); border-right: 0; border-radius: 10px 0 0 10px; color: var(--muted); }
+  .unpaid { flex: 1; background: var(--amber); color: #0F2942; border-radius: 0 10px 10px 0; text-align: center; }
+  .parts { list-style: none; width: 100%; margin: 18px 0 0; padding: 0; font-size: 15px; }
+  .parts li { display: grid; grid-template-columns: 12px 1fr auto 76px; gap: 12px; align-items: center; padding: 8px 0; color: var(--muted); }
+  .parts i { width: 12px; height: 12px; border-radius: 3px; }
+  .h, .m { font-variant-numeric: tabular-nums; text-align: right; }
+  .m { color: var(--text); font-weight: 600; }
+  .parts .total { border-top: 1px solid var(--border-strong); margin-top: 6px; padding-top: 13px; color: var(--text); font-weight: 600; }
+  figcaption { align-self: flex-start; margin-top: 8px; font-size: 13px; color: var(--dim); }
+  @keyframes beam { from { transform: scaleY(0); } }
+  @keyframes fan { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes show { from { opacity: 0; } }
+</style>

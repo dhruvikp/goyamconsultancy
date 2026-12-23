@@ -1,0 +1,95 @@
+---
+// Shell for every /worklume/ page: Worklume colours, logo, navigation and footer.
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import WorklumeLogo from "../components/WorklumeLogo.astro";
+import DocLink from "../components/DocLink.astro";
+import { worklume as facts } from "../worklume.config";
+import { site } from "../site.config";
+
+type Props = Omit<ComponentProps<typeof Base>, "brand" | "ogImage">;
+const root = `${import.meta.env.BASE_URL}worklume/`;
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const links = [
+  { href: `${root}how-it-works/`, label: "How it works" },
+  { href: `${root}privacy/`, label: "Privacy" },
+  { href: `${root}security/`, label: "Security" },
+  { href: `${root}for-employees/`, label: "For your team" },
+  { href: `${root}#pricing`, label: "Pricing" },
+];
+---
+<Base {...Astro.props} brand="worklume" ogImage="/worklume/og.png">
+  <header class="wl-top" slot="header">
+    <div class="wrap wl-bar">
+      <a href={root} aria-label="Worklume, home"><WorklumeLogo height={34} /></a>
+      <nav aria-label="Worklume">
+        {links.map((l) => <a href={l.href} aria-current={here === l.href ? "page" : undefined}>{l.label}</a>)}
+      </nav>
+      <div class="wl-actions">
+        <ThemeToggle />
+        <a class="btn btn-accent wl-cta" href={`${root}pilot/`}>Apply<span class="wide">&nbsp;for the pilot</span></a>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="wl-foot" slot="footer">
+    <div class="wrap wl-foot-in">
+      <div class="wl-about">
+        <WorklumeLogo height={28} />
+        <p>Worklume is a product of <a class="u" href={import.meta.env.BASE_URL}>{site.name}</a>.<br />{site.address.full}</p>
+        <p>Made in India</p>
+        {facts.terms && <p><DocLink label="Terms" href={facts.terms} /></p>}
+      </div>
+      <nav aria-label="Worklume pages">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={`${root}pilot/`}>Apply for the pilot</a>
+      </nav>
+      <nav aria-label="Contact">
+        <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi, I'd like to know about the Worklume pilot")}`}>WhatsApp {site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </nav>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .wl-top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .wl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 76px; }
+  .wl-bar nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .wl-bar nav a { color: var(--muted); padding: 8px 0; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .wl-bar nav a:hover { color: var(--text); }
+  .wl-bar nav a[aria-current] { color: var(--text); border-bottom-color: var(--teal); }
+  .wl-actions { display: flex; align-items: center; gap: 10px; }
+  .wl-cta { gap: 0; min-height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 1000px) {
+    .wl-top { position: static; }
+    .wl-bar { flex-wrap: wrap; padding-top: 14px; padding-bottom: 6px; }
+    .wl-bar nav { order: 3; width: 100%; font-size: 14px; flex-wrap: wrap; gap: 0 20px; }
+  }
+  @media (max-width: 480px) {
+    .wide { display: none; }
+    .wl-bar { column-gap: 8px; }
+    .wl-top :global(.wl-logo img) { height: 27px !important; }
+  }
+
+  .wl-foot { border-top: 1px solid var(--border); background: var(--surface-2); }
+  .wl-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 56px; padding-top: 44px; padding-bottom: 44px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .wl-about { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+  .wl-foot nav { display: flex; flex-direction: column; gap: 4px; }
+  .wl-foot nav a { padding: 5px 0; }
+  .wl-foot a:hover { color: var(--text); }
+  .u { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Shared by the short pages: page intro and closing strip */
+  :global(.wl-page) { padding-top: 64px; padding-bottom: 112px; }
+  :global(.wl-page > h1) { font-size: clamp(38px, 5vw, 64px); max-width: 860px; text-wrap: balance; }
+  :global(.wl-page > .lead) { margin-top: 20px; max-width: 680px; }
+  :global(.wl-next) { margin-top: 64px; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: var(--surface-2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; color: var(--muted); }
+  :global(.wl-next h2) { font-size: 28px; letter-spacing: -0.02em; color: var(--text); }
+  :global(.wl-next p) { margin-top: 8px; }
+  :global(.link) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { :global(.wl-page) { padding-top: 40px; padding-bottom: 72px; } }
+</style>

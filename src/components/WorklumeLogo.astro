@@ -1,0 +1,17 @@
+---
+// Worklume logo. Both versions are in the page; CSS shows the one for the current theme.
+interface Props { height?: number; icon?: boolean; onDark?: boolean }
+const { height = 34, icon = false, onDark = false } = Astro.props;
+const kind = icon ? "icon" : "logo";
+---
+<span class:list={["wl-logo", { "on-dark": onDark }]} role="img" aria-label="Worklume">
+  {!onDark && <img class="for-light" src={`/worklume/${kind}-light.webp`} alt="" style={`height:${height}px`} />}
+  <img class="for-dark" src={`/worklume/${kind}-dark.webp`} alt="" style={`height:${height}px`} />
+</span>
+
+<style>
+  .wl-logo { display: inline-block; }
+  img { width: auto; }
+  :global([data-theme="dark"]) .for-light { display: none; }
+  :global([data-theme="light"]) .wl-logo:not(.on-dark) .for-dark { display: none; }
+</style>

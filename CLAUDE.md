@@ -16,6 +16,18 @@ development consulting, and training. Do not present Goyam as only a training co
 - Both themes must work: check every change in light AND dark mode.
 - Tone: plain, confident, specific. No hype, no invented numbers, clients or testimonials.
 
+## Worklume (product pages at `/worklume/`)
+- Worklume has its own brand: navy, teal, and amber for key money figures only. Its tokens are the
+  `data-brand="worklume"` blocks in `src/styles/global.css`; pages use `src/layouts/Worklume.astro`.
+- Audience: owners of Indian CA firms. Lead with money, not monitoring. Label example figures "Example".
+- Only the free pilot is on offer: no sign-up, trial, buy or download buttons.
+- Prices, pilot places, reply time, PDFs and similar facts live in `src/worklume.config.ts`. A value
+  with [square brackets] is a placeholder: visible in `npm run dev`, dropped from the build. Never
+  replace one without the owner confirming it.
+- Security claims: only those on `/worklume/security/`. Never write "DPDP compliant" (until a lawyer
+  review is confirmed) or claim DPDP certification, ISO 27001, SOC 2, bank- or military-grade
+  security, penetration testing, uptime figures or per-firm encryption keys.
+
 ## Common tasks
 - **Add a Lab project / AI innovation**: create `src/content/lab/<slug>.md` with the frontmatter
   defined in `src/content.config.ts` (title, tagline, summary, status, stack, order, date; optional

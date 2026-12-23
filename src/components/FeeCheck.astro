@@ -1,0 +1,53 @@
+---
+// Owner's own numbers: fee against hours. Runs in the browser; nothing is sent anywhere.
+---
+<div class="check card" data-check>
+  <div class="inputs">
+    <label for="fc-fee"><span>Yearly fee</span><output for="fc-fee" data-o="fee">₹60,000</output></label>
+    <input id="fc-fee" data-i="fee" type="range" min="10000" max="500000" step="5000" value="60000" />
+    <label for="fc-hours"><span>Hours your team spends each month</span><output for="fc-hours" data-o="hours">7 h</output></label>
+    <input id="fc-hours" data-i="hours" type="range" min="1" max="60" step="1" value="7" />
+    <label for="fc-rate"><span>What an hour of your team's time is worth</span><output for="fc-rate" data-o="rate">₹1,200</output></label>
+    <input id="fc-rate" data-i="rate" type="range" min="200" max="4000" step="100" value="1200" />
+    <p class="muted hint">Your numbers stay in this browser.</p>
+  </div>
+  <div class="verdict" data-verdict aria-live="polite">
+    <span data-lead>On these numbers, this client</span>
+    <b class="display" data-net>loses ₹40,800</b>
+    <span data-detail>a year. The work is worth ₹1,00,800 against a fee of ₹60,000.</span>
+    <p>Not sure about the hours? That is the number Worklume finds for you, for every client.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-check]").forEach((root) => {
+    const inr = (n: number) => `₹${Math.abs(n).toLocaleString("en-IN")}`;
+    const input = (k: string) => root.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+    const set = (sel: string, text: string) => { root.querySelector(sel)!.textContent = text; };
+    const update = () => {
+      const fee = +input("fee").value, hours = +input("hours").value, rate = +input("rate").value;
+      const effort = hours * 12 * rate, net = fee - effort;
+      set('[data-o="fee"]', inr(fee)); set('[data-o="hours"]', `${hours} h`); set('[data-o="rate"]', inr(rate));
+      set("[data-net]", net < 0 ? `loses ${inr(net)}` : net > 0 ? `makes ${inr(net)}` : "breaks even");
+      set("[data-detail]", `${net === 0 ? "over the year" : "a year"}. The work is worth ${inr(effort)} against a fee of ${inr(fee)}.`);
+      root.classList.toggle("ok", net >= 0);
+    };
+    root.addEventListener("input", update);
+    update();
+  });
+</script>
+
+<style>
+  .check { display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; }
+  @media (max-width: 860px) { .check { grid-template-columns: 1fr; } }
+  .inputs { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; }
+  label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; color: var(--muted); }
+  output { font-weight: 600; font-size: 18px; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  input { width: 100%; height: 44px; margin: 0 0 14px; accent-color: var(--teal); cursor: pointer; }
+  .hint { font-size: 13px; }
+  .verdict { padding: clamp(24px, 4vw, 44px); background: var(--amber-soft); display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: 16px; color: var(--muted); }
+  .verdict b { font-size: clamp(34px, 4.4vw, 52px); color: var(--amber-text); font-variant-numeric: tabular-nums; }
+  .ok .verdict { background: var(--surface-2); }
+  .ok .verdict b { color: var(--accent-text); }
+  .verdict p { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-strong); color: var(--text); }
+</style>

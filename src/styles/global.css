@@ -120,3 +120,47 @@ img, svg { display: block; }
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Worklume product pages (/worklume/): same token names, Worklume brand values.
+   Applied with data-brand="worklume" on <html>. Amber is for key money figures only. */
+[data-brand="worklume"][data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F3F8FC;
+  --border: #E2E8F0;
+  --border-strong: #C3D0DE;
+  --text: #0F2942;
+  --muted: #475569;
+  --dim: #5B6B80;
+  --accent: #0F2942;
+  --accent-ink: #FFFFFF;
+  --accent-text: #0369A1;     /* readable teal on white */
+  --invert-bg: #0F2942;
+  --invert-text: #FFFFFF;
+  --shadow: 0 30px 60px rgba(15, 41, 66, 0.12);
+  --teal: #0EA5E9;
+  --amber: #F59E0B;
+  --amber-text: #B45309;      /* readable amber on white */
+  --amber-soft: #FEF6E4;
+  --ray-1: #0F2942; --ray-2: #1F5F96; --ray-3: #0EA5E9; --ray-4: #8AD4F8;
+}
+[data-brand="worklume"][data-theme="dark"] {
+  --bg: #0F172A;
+  --surface: #162136;
+  --surface-2: #1E293B;
+  --border: #2A384E;
+  --border-strong: #43546D;
+  --text: #FFFFFF;
+  --muted: #CBD5E1;
+  --dim: #9FB0C5;
+  --accent: #0EA5E9;
+  --accent-ink: #07182A;
+  --accent-text: #5CC8F8;
+  --invert-bg: #FFFFFF;
+  --invert-text: #0F2942;
+  --teal: #0EA5E9;
+  --amber: #F59E0B;
+  --amber-text: #FBBF4A;
+  --amber-soft: #2E2716;
+  --ray-1: #265F9C; --ray-2: #1888C4; --ray-3: #38BDF8; --ray-4: #BAE6FD;
+}

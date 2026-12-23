@@ -1,0 +1,347 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import FeePrism from "../../components/FeePrism.astro";
+import ClientGuess from "../../components/ClientGuess.astro";
+import FeeCheck from "../../components/FeeCheck.astro";
+import WorkSorter from "../../components/WorkSorter.astro";
+import PricingPlans from "../../components/PricingPlans.astro";
+import { worklume as facts } from "../../worklume.config";
+
+const root = `${import.meta.env.BASE_URL}worklume/`;
+
+const problems = [
+  { title: "Scope grows quietly", text: "A ₹60,000 a year client calls every week, sends papers late and needs three revisions. Nobody adds it up, so the fee stays the same." },
+  { title: "Timesheets don't work", text: "Staff forget, guess at the end of the week, or never start. Practice software without real time data cannot show your profit." },
+  { title: "Billing takes days", text: "At month end, partners rebuild invoices from memory, WhatsApp and Excel, and some work never gets billed." },
+];
+
+const compare = [
+  ["Needs staff to log time", "No", "Yes", "No"],
+  ["Shows profit per client", "No", "Only if timesheets are filled", "Yes"],
+  ["GST invoices from real work", "No", "Partly", "Yes"],
+  ["Visible to employees, who see their own data", "Often not", "Not applicable", "Always"],
+  ["Captures keystrokes or webcam", "Some do", "No", "Never"],
+];
+
+const faq = [
+  { q: "Will my staff feel watched?", a: "Worklume is always visible, every employee accepts your written policy, and they see their own data just as you see it. It never ranks people or captures what they type. There is a ready page to share with your team." , link: { href: `${root}for-employees/`, label: "Read the page for your team" } },
+  { q: "What exactly does it record?", a: "Which program or website is in use and for how long, window titles, and (only if you switch them on) screenshots at an interval you choose, with private sites blurred first. It never records keystroke content, passwords, clipboard, webcam, microphone or message contents." },
+  { q: "Do my staff need to fill in timesheets?", a: "No. Work is matched to clients automatically. Anything unclear comes up in a short daily list to confirm with one tap, and that list gets shorter as Worklume learns your firm." },
+  { q: "What about work away from the PC, like client meetings or calls?", a: "Staff can add off-PC time in a few seconds, and you approve it." },
+  { q: "Does it work with Tally, Excel and the government portals?", a: "It recognises time spent in them and matches it to clients. It does not log into the portals or change anything in them." },
+  { q: "Where is my data stored?", a: "Your choice: our cloud in India (AWS Mumbai), or a server in your own office, where no data leaves the building.", link: { href: `${root}security/`, label: "Details on the security page" } },
+  { q: "Is Worklume DPDP certified?", a: "There is no certification under India's DPDP Act, so nobody can be \"DPDP certified\". Worklume is built for the Act's duties: a clear notice and signed consent from each employee, employees see their own data, data kept in India, limited retention, and deletion with a receipt when you leave. Your firm stays in charge of its employees' data; in the cloud we process it only on your instructions, under a data processing agreement." },
+  { q: "Is the cloud safe? Can you see our data?", a: "Data is encrypted in transit and at rest, each firm's data is walled off from every other firm's inside the database, and private sites are blurred on the PC before anything is uploaded. Our support team can't see screenshots, window titles, websites or activity, and can see your people and PCs only while you switch on support access, with every view written to your audit log. If you'd still rather keep everything in-house, choose your own office server." },
+  { q: "How long is data kept?", a: "Screenshots for 90 days and activity summaries for 2 years by default. You can change both." },
+  { q: "Can I use it on employees' own laptops or phones?", a: "No. Office PCs only, by design." },
+  { q: "Which computers does it support?", a: facts.windows ?? "Windows office PCs." },
+  ...(facts.setupTime ? [{ q: "How long does setup take?", a: facts.setupTime }] : []),
+  { q: "How is the price worked out?", a: "One price per firm, by the number of staff who check in at least once in the month. Articles count as staff. Shared PCs are not counted twice." },
+  { q: "What happens after the pilot?", a: "You choose a plan or stop. If you stop, we delete your data and give you a deletion receipt." },
+] as { q: string; a: string; link?: { href: string; label: string } }[];
+
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Worklume", operatingSystem: "Windows", applicationCategory: "BusinessApplication", url: new URL(root, Astro.site).toString(), description: "Client profitability, GST-ready invoices and deadline risk for CA firms, with no timesheets." },
+];
+---
+<Worklume
+  title="Worklume: client profitability and GST billing for CA firms, with no timesheets"
+  description="See which clients make or lose your CA firm money. Automatic time capture, GST-ready invoices and deadline risk. Free 60-day pilot."
+  ogTitle="Know which clients you're losing money on"
+  ogDescription="Worklume for CA firms: client profit, GST invoices and deadline risk, with no timesheets."
+  jsonLd={jsonLd}
+>
+  <section class="wrap hero">
+    <div class="copy">
+      <h1 class="display">Know which clients you're losing money on. <span>No timesheets.</span></h1>
+      <p class="lead">Worklume tells you which clients really make your CA firm money, prices your fixed-fee work properly, and gets GST invoices ready to approve, all from the work your team already does on its office PCs.</p>
+      <div class="row">
+        <a class="btn btn-accent" href={`${root}pilot/`}>Apply for the free 60-day pilot</a>
+        <a class="btn btn-ghost" href={`${root}how-it-works/`}>See how it works</a>
+      </div>
+      <p class="trust">Visible to every employee. No keystrokes or passwords captured. Runs in the cloud or on your own office server.</p>
+    </div>
+    <FeePrism />
+  </section>
+
+  <section class="tint">
+    <div class="wrap band">
+      <div class="head">
+        <h2 class="display h2">One of these four clients loses money. Which one?</h2>
+        <p class="lead">You can see every fee, just like in your own firm. Take a guess. <span class="eg">(Example clients.)</span></p>
+      </div>
+      <ClientGuess />
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <h2 class="display h2 narrow">Fixed fees hide where the money goes</h2>
+    <div class="problems">
+      {problems.map((p) => <div class="reveal"><h3 class="display">{p.title}</h3><p>{p.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap band gains">
+    <h2 class="display h2 narrow">Your firm's numbers, without asking anyone to log time</h2>
+
+    <div class="gain reveal">
+      <div>
+        <h3 class="display">Charge the right fee</h3>
+        <dl>
+          <dt>Profit per client</dt><dd>See fee against real effort for every client and engagement. Spot the clients who need a new price, and the ones worth keeping happy.</dd>
+          <dt>Repricing help</dt><dd>Get a suggested new fee for loss-making clients and fixed-fee work that has drifted, with the hours behind it, ready for the conversation.</dd>
+          <dt>Fair standard times</dt><dd>See how long each kind of return really takes in your firm, to plan the season and quote new clients.</dd>
+        </dl>
+      </div>
+      <figure class="mock" aria-label="Example of a repricing suggestion">
+        <div class="mock-t"><b>Client B</b><span>Fixed fee</span></div>
+        <div class="ln"><span>Fee today</span><b>₹60,000</b></div>
+        <div class="ln"><span>Work done, 82 h</span><b>₹98,400</b></div>
+        <div class="ln hot"><span>Loss this year</span><b>₹38,400</b></div>
+        <div class="ln big"><span>Fee that covers the work</span><b>₹98,400</b></div>
+        <figcaption>Example</figcaption>
+      </figure>
+    </div>
+
+    <div class="gain reveal">
+      <div>
+        <h3 class="display">Bill all of the work</h3>
+        <dl>
+          <dt>Unbilled work found</dt><dd>Work done but not yet invoiced is listed before the month closes.</dd>
+          <dt>GST-ready invoices</dt><dd>Drafts for hourly, fixed, per-unit and retainer billing. CGST and SGST or IGST worked out by client location, export under LUT, SAC codes, credit notes and numbering per financial year. Nothing goes out until you approve it.</dd>
+          <dt>Payments and cash view</dt><dd>What's billed, what's paid, what's overdue and from whom, with gentle reminders on rules you set.</dd>
+        </dl>
+      </div>
+      <figure class="mock" aria-label="Example of a draft GST invoice">
+        <div class="mock-t"><b>Draft invoice</b><span>Waiting for you</span></div>
+        <div class="ln"><span>GST returns, retainer</span><b>₹15,000</b></div>
+        <div class="ln"><span>Notice reply, 4 h</span><b>₹4,800</b></div>
+        <div class="ln"><span>CGST 9%</span><b>₹1,782</b></div>
+        <div class="ln"><span>SGST 9%</span><b>₹1,782</b></div>
+        <div class="ln big"><span>Total</span><b>₹23,364</b></div>
+        <figcaption>Example. The notice reply is the kind of extra work that gets forgotten.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gain reveal">
+      <div>
+        <h3 class="display">Stay ahead of due dates</h3>
+        <dl>
+          <dt>Work progress</dt><dd>Every ITR, GSTR-3B, TDS return and tax audit shows its status: started, in review, filed, or waiting on the client.</dd>
+          <dt>Deadline risk</dt><dd>See which filings are at risk this season while there is still time to move work around.</dd>
+          <dt>Late papers and review queues</dt><dd>See which clients hold up work with late papers, and where work waits for a reviewer.</dd>
+        </dl>
+      </div>
+      <figure class="mock" aria-label="Example of filing progress">
+        <div class="mock-t"><b>Filings</b><span>This month</span></div>
+        <div class="ln"><span>Client A, GSTR-3B</span><em>Filed</em></div>
+        <div class="ln"><span>Client C, TDS return</span><em>In review</em></div>
+        <div class="ln"><span>Client D, GSTR-3B</span><em>Started</em></div>
+        <div class="ln risk"><span>Client B, tax audit</span><em>At risk: papers late</em></div>
+        <figcaption>Example</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap band how">
+      <div class="how-copy">
+        <h2 class="display h2">Your team works as usual. Worklume does the sorting.</h2>
+        <ol>
+          <li><b>Install on office PCs.</b> A small Windows app with a tray icon, so every employee can see it is running. Each person signs in with their own link and accepts your office policy.</li>
+          <li><b>Work is sorted by client.</b> It recognises clients from PANs, GSTINs, file names, and the portals and software your team uses. Anything unclear takes one tap.</li>
+          <li><b>You approve, it does the rest.</b> Profit per client, invoices, reminders and deadline risk are ready for you to review.</li>
+        </ol>
+        <a class="more" href={`${root}how-it-works/`}>See all six steps →</a>
+      </div>
+      <WorkSorter />
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <div class="head">
+      <h2 class="display h2">Built for trust, not for watching</h2>
+      <p class="lead">Employees see their own data in “My Day”, exactly as you see it. Every time an owner opens a screenshot or a person's timeline, it is written to an audit log.</p>
+    </div>
+    <div class="trust-grid reveal">
+      <div class="seen">
+        <h3 class="display">What it notes</h3>
+        <ul>
+          <li>Which program or website is open, and for how long</li>
+          <li>Window titles, to match work to a client</li>
+          <li>Screenshots, only if you switch them on, with banking, personal email, personal WhatsApp and health sites blurred before anything is stored</li>
+        </ul>
+      </div>
+      <div class="never">
+        <h3 class="display">What it never captures</h3>
+        <ul class="tags"><li>What people type</li><li>Passwords</li><li>Clipboard</li><li>Webcam</li><li>Microphone</li><li>Message contents</li><li>Personal phones or laptops</li><li>Screenshots during a personal break</li></ul>
+      </div>
+    </div>
+    <a class="more" href={`${root}privacy/`}>Read the 14 privacy rules →</a>
+  </section>
+
+  <section class="wrap band">
+    <h2 class="display h2 narrow">Not another tracker. Not another timesheet.</h2>
+    <div class="table" role="region" aria-label="Comparison" tabindex="0">
+      <table>
+        <thead><tr><td></td><th scope="col">Employee trackers</th><th scope="col">Timesheet practice tools</th><th scope="col" class="us">Worklume</th></tr></thead>
+        <tbody>{compare.map(([k, a, b, c]) => <tr><th scope="row">{k}</th><td data-l="Employee trackers">{a}</td><td data-l="Timesheet tools">{b}</td><td data-l="Worklume" class="us">{c}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div class="india">
+      <h3 class="display">Made for Indian CA practices</h3>
+      <p>Knows ITR, GST, TDS and audit work out of the box, with Indian filing deadlines and holidays. Bills the way CA firms actually charge: fixed fee, retainer, per return and hourly.</p>
+      <p class="lives">Your choice of where data lives: our cloud in India (AWS Mumbai), or a server in your own office so no data leaves the building. <a class="more" href={`${root}security/#choose`}>Compare cloud and your own server →</a></p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap band">
+      <div class="head">
+        <h2 class="display h2">Think of one client. Try the sums.</h2>
+        <p class="lead">Pick the client you have a doubt about and move the sliders.</p>
+      </div>
+      <FeeCheck />
+    </div>
+  </section>
+
+  <section class="wrap band" id="pricing">
+    <div class="head">
+      <h2 class="display h2">Start with a free 60-day pilot</h2>
+      <p class="lead">We set it up with you, run it for 60 days, and show you the numbers: your loss-making clients, unbilled work and the hours behind each fee. Then you decide. If it hasn't found you more money than it costs, simply stop. No card needed.</p>
+      {facts.pilotPlaces && <p><b>{facts.pilotPlaces}</b></p>}
+    </div>
+    <ol class="days reveal">
+      <li><b class="display">Day 1</b><span>We help you install, add your team and import clients and fees.</span></li>
+      <li><b class="display">Day 30</b><span>First review call. We go through your numbers together.</span></li>
+      <li><b class="display">Day 60</b><span>Second review. Choose a plan, or stop and get a deletion receipt for your data.</span></li>
+    </ol>
+    <PricingPlans />
+  </section>
+
+  <section class="wrap band faq">
+    <h2 class="display h2">Questions owners ask</h2>
+    <div>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a} {f.link && <a class="more" href={f.link.href}>{f.link.label}</a>}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap last">
+    <div class="final">
+      <h2 class="display h2">See your firm's real numbers in 60 days.</h2>
+      <a class="btn" href={`${root}pilot/`}>Apply for the free pilot</a>
+      <p>For CA firms with 8 to 50 staff. We reply{facts.replyWithin && ` within ${facts.replyWithin}`} on WhatsApp or email.</p>
+    </div>
+  </section>
+</Worklume>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px 72px; align-items: center; padding-top: 64px; padding-bottom: 88px; }
+  .hero > * { min-width: 0; }
+  .copy { display: flex; flex-direction: column; gap: 26px; }
+  h1 { font-size: clamp(40px, 5.2vw, 70px); text-wrap: balance; }
+  h1 span { color: var(--accent-text); white-space: nowrap; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { font-size: 14px; color: var(--dim); }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 64px; } }
+  @media (max-width: 480px) { .row .btn { width: 100%; justify-content: center; } }
+
+  .band { padding-top: 104px; padding-bottom: 104px; }
+  .band + .band { padding-top: 0; }
+  @media (max-width: 640px) { .band { padding-top: 68px; padding-bottom: 68px; } }
+  .tint { background: var(--surface-2); margin: 0; }
+  .tint + .band { padding-top: 104px; }
+  .h2 { text-wrap: balance; }
+  .narrow { max-width: 760px; }
+  .head { display: flex; flex-direction: column; gap: 16px; max-width: 760px; margin-bottom: 40px; }
+  .eg { color: var(--dim); }
+  .more { display: inline-block; color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+  .problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+  .problems h3 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .problems p { color: var(--muted); }
+  @media (max-width: 800px) { .problems { grid-template-columns: 1fr; gap: 28px; } }
+
+  .gain { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 80px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .gain:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gain h3 { font-size: 32px; letter-spacing: -0.03em; margin-bottom: 22px; }
+  dl { margin: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 4px 0 18px; color: var(--muted); max-width: 60ch; }
+  .mock { margin: 0; padding: 24px; border: 1px solid var(--border-strong); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 15px; }
+  .mock-t { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
+  .mock-t b { font-size: 18px; }
+  .mock-t span { color: var(--accent-text); font-weight: 600; font-size: 14px; }
+  .ln { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--border); color: var(--muted); }
+  .ln b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .ln em { font-style: normal; font-weight: 600; color: var(--text); text-align: right; }
+  .ln.hot b, .ln.risk em { color: var(--amber-text); }
+  .ln.big { border-top: 2px solid var(--text); color: var(--text); font-weight: 600; }
+  .ln.big b { font-size: 20px; }
+  .mock figcaption { margin-top: 10px; font-size: 13px; color: var(--dim); }
+  @media (max-width: 860px) { .gain { grid-template-columns: 1fr; padding: 44px 0; } }
+
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: center; }
+  .how > * { min-width: 0; }
+  .how ol { margin: 28px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 18px; color: var(--muted); }
+  .how ol b { color: var(--text); }
+  .how li::marker { color: var(--accent-text); font-weight: 600; }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr; } }
+
+  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-strong); margin-bottom: 28px; }
+  .trust-grid > div { padding: clamp(24px, 4vw, 44px); }
+  .trust-grid h3 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .seen ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; color: var(--muted); }
+  .never { background: #0F2942; color: #FFFFFF; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { padding: 9px 14px; border: 1px solid #41607F; border-radius: 10px; font-size: 15px; }
+  @media (max-width: 760px) { .trust-grid { grid-template-columns: 1fr; } }
+
+  .table { margin-top: 40px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, table td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--border); font-weight: 400; color: var(--muted); }
+  thead th { font-weight: 600; color: var(--text); }
+  tbody th { color: var(--text); font-weight: 500; padding-left: 0; }
+  table .us { background: var(--surface-2); color: var(--text); font-weight: 600; }
+  @media (max-width: 700px) {
+    thead { display: none; }
+    tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    tbody th { display: block; border: 0; padding: 0 0 8px; font-weight: 600; }
+    table td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 7px 12px; font-size: 15px; text-align: right; }
+    td::before { content: attr(data-l); text-align: left; color: var(--dim); font-weight: 400; }
+    table .us { border-radius: 8px; }
+  }
+  .india { margin-top: 56px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 40px; align-items: baseline; }
+  .india h3 { font-size: 26px; letter-spacing: -0.02em; }
+  .india .lives { grid-column: 2; }
+  .india p { color: var(--muted); font-size: 18px; }
+  @media (max-width: 760px) { .india { grid-template-columns: 1fr; } .india .lives { grid-column: 1; } }
+
+  .days { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .days li { border-top: 4px solid var(--ray-2); padding: 20px 28px 0 0; display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
+  .days li:nth-child(2) { border-color: var(--teal); }
+  .days li:nth-child(3) { border-color: var(--amber); }
+  .days b { font-size: 28px; color: var(--text); }
+  @media (max-width: 700px) { .days { grid-template-columns: 1fr; gap: 24px; } }
+
+  .faq { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px 72px; align-items: start; }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+  details { border-bottom: 1px solid var(--border-strong); }
+  summary { cursor: pointer; padding: 20px 36px 20px 0; font-weight: 600; font-size: 18px; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 6px; top: 15px; font-size: 24px; font-weight: 400; color: var(--accent-text); }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 36px 22px 0; color: var(--muted); max-width: 66ch; }
+
+  .last { padding-bottom: 104px; }
+  .final { background: #0F2942; color: #FFFFFF; border-radius: 28px; padding: clamp(36px, 7vw, 84px) clamp(24px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+  .final .h2 { max-width: 640px; }
+  .final .btn { background: #FFFFFF; color: #0F2942; }
+  .final p { font-size: 14px; color: #CBD5E1; }
+</style>

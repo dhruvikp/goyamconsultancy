@@ -1,0 +1,80 @@
+---
+// "Which client is losing money?" game. Example figures, time valued at ₹1,200 an hour.
+const rate = 1200;
+const clients = [
+  { name: "The big account", note: "Audit and GST. Your proudest client.", fee: 240000, hours: 231, after: "Many small requests from five different people, and an audit that ran three weeks over." },
+  { name: "The steady retainer", note: "Same work every month.", fee: 120000, hours: 78, after: "Quiet, predictable and worth keeping happy." },
+  { name: "The small ITR", note: "One return, once a year.", fee: 18000, hours: 9, after: "Small fee, but the papers arrive complete." },
+  { name: "The one who always calls", note: "Everyone in the office knows the number.", fee: 75000, hours: 55, after: "The calls are frequent, but they are short." },
+].map((c) => ({ ...c, effort: c.hours * rate, net: c.fee - c.hours * rate }));
+const max = Math.max(...clients.map((c) => Math.max(c.fee, c.effort)));
+const inr = (n: number) => `₹${Math.abs(n).toLocaleString("en-IN")}`;
+---
+<div class="guess" data-guess>
+  <div class="grid">
+    {clients.map((c) => (
+      <button type="button" class:list={["client", { loss: c.net < 0 }]} data-name={c.name} data-net={c.net} aria-describedby="guess-out">
+        <span class="name display">{c.name}</span>
+        <span class="note">{c.note}</span>
+        <span class="fee"><b class="display">{inr(c.fee)}</b> a year</span>
+        <span class="closed">Is it this one?</span>
+        <span class="open">
+          <span class="track"><i class="f" style={`width:${(c.fee / max) * 100}%`}></i></span>
+          <span class="lbl">Fee {inr(c.fee)}</span>
+          <span class="track"><i class="e" style={`width:${(c.effort / max) * 100}%`}></i></span>
+          <span class="lbl">Work worth {inr(c.effort)} ({c.hours} h)</span>
+          <b class="net">{c.net < 0 ? `Loses ${inr(c.net)}` : `Makes ${inr(c.net)}`}</b>
+          <span class="after">{c.after}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <p class="out" id="guess-out" aria-live="polite" data-out>Tap a client to guess.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-guess]").forEach((root) => {
+    const out = root.querySelector<HTMLElement>("[data-out]")!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>(".client")];
+    const money = (n: number) => `₹${Math.abs(n).toLocaleString("en-IN")}`;
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      if (root.classList.contains("done")) return;
+      root.classList.add("done");
+      b.classList.add("picked");
+      buttons.forEach((x) => x.setAttribute("aria-disabled", "true"));
+      const loser = buttons.find((x) => Number(x.dataset.net) < 0)!;
+      out.textContent = b === loser
+        ? `Yes, it was the biggest fee: ${money(Number(loser.dataset.net))} lost in a year. In your own firm, would you know without seeing the hours?`
+        : `“${b.dataset.name}” actually makes ${money(Number(b.dataset.net))}. The loss is in “${loser.dataset.name}”: ${money(Number(loser.dataset.net))} in a year. The fee alone never tells you.`;
+    }));
+  });
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .client { font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease; }
+  .guess:not(.done) .client:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .done .client { cursor: default; }
+  .name { font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+  .note, .after { font-size: 14px; color: var(--muted); }
+  .fee { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .fee b { font-size: 28px; color: var(--text); letter-spacing: -0.02em; }
+  .closed { margin-top: auto; padding-top: 14px; color: var(--accent-text); font-weight: 600; font-size: 15px; }
+  .open { display: none; flex-direction: column; gap: 5px; padding-top: 8px; }
+  .done .closed, .done .fee { display: none; }
+  .done .open { display: flex; }
+  .track { height: 12px; margin-top: 4px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 4px; transform-origin: left; animation: grow 0.7s ease-out both; }
+  .f { background: var(--ray-2); }
+  .e { background: var(--ray-4); }
+  .loss .e { background: var(--amber); }
+  .lbl { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .net { font-size: 20px; margin-top: 8px; }
+  .loss .net { color: var(--amber-text); }
+  .done .loss { border-color: var(--amber); background: var(--amber-soft); }
+  .done .picked { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .out { margin-top: 22px; font-size: 18px; max-width: 760px; min-height: 3em; color: var(--text); }
+  @keyframes grow { from { transform: scaleX(0); } }
+</style>

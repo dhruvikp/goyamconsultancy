@@ -1,0 +1,57 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import WorkSorter from "../../components/WorkSorter.astro";
+const root = `${import.meta.env.BASE_URL}worklume/`;
+const steps = [
+  { when: "Day 1", title: "Set up", text: "We create your office and you add your team from a spreadsheet. Each person gets one link to set their password and PIN and accept your policy. The Windows app is installed on each office PC.", you: "Send us a team list" },
+  { when: "Every morning", title: "Check in", text: "Staff check in at their PC each day. No screenshots are taken while nobody is checked in.", you: "Nothing to do" },
+  { when: "Once", title: "Add clients and work", text: "Import your client list and engagements: fixed fee, retainer, per return or hourly. Returns and tasks are added per client with a preparer, a reviewer and a due date.", you: "Share clients and fees" },
+  { when: "All day", title: "Time finds its client", text: "Time is matched to clients and returns automatically. A daily list asks about anything unclear, and every answer teaches it a rule you can see and delete.", you: "One tap for anything unclear", demo: true },
+  { when: "Month end", title: "Approve the invoices", text: "Invoice drafts are ready from the real work. Adjust any line with a reason, approve, and send by email with a PDF and a UPI QR code.", you: "Review and approve" },
+  { when: "Any time", title: "See the numbers", text: "Profit per client, repricing suggestions, cash, deadline risk, late documents and review bottlenecks.", you: "Decide which fee to fix first" },
+];
+---
+<Worklume title="How Worklume works for CA firms" description="From installing on office PCs to approving GST invoices: how Worklume turns your team's normal work into profit per client, with no timesheets.">
+  <section class="wrap wl-page">
+    <h1 class="display">From a normal workday to profit per client</h1>
+    <p class="lead">Six steps. Your team's part is a check-in and the odd tap. Yours is to approve.</p>
+    <ol class="flow">
+      {steps.map((s) => (
+        <li>
+          <span class="when">{s.when}</span>
+          <div class="what">
+            <h2 class="display">{s.title}</h2>
+            <p>{s.text}</p>
+            <p class="you"><b>Your part:</b> {s.you}</p>
+            {s.demo && <div class="demo"><WorkSorter /></div>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="wl-next">
+      <h2 class="display">See it with your own clients</h2>
+      <a class="btn btn-accent" href={`${root}pilot/`}>Apply for the free 60-day pilot</a>
+    </div>
+  </section>
+</Worklume>
+
+<style>
+  .flow { list-style: none; margin: 56px 0 0; padding: 0; }
+  .flow li { display: grid; grid-template-columns: 150px 1fr; }
+  .when { padding-top: 5px; font-weight: 600; font-size: 15px; color: var(--accent-text); }
+  .what { position: relative; border-left: 3px solid var(--ray-2); padding: 0 0 52px 36px; }
+  .what::before { content: ""; position: absolute; left: -10px; top: 7px; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 3px solid var(--ray-2); }
+  .flow li:nth-child(n+3) .what, .flow li:nth-child(n+3) .what::before { border-color: var(--teal); }
+  .flow li:last-child .what, .flow li:last-child .what::before { border-color: var(--amber); }
+  .flow li:last-child .what { padding-bottom: 8px; }
+  .what h2 { font-size: 30px; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .what p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 62ch; }
+  .what .you { margin-top: 10px; font-size: 15px; }
+  .you b { color: var(--text); }
+  .demo { margin-top: 24px; }
+  @media (max-width: 680px) {
+    .flow li { grid-template-columns: 1fr; }
+    .when { padding: 0 0 4px 26px; border-left: 3px solid var(--border); }
+    .what { padding: 0 0 36px 24px; }
+  }
+</style>

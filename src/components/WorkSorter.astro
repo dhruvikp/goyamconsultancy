@@ -1,0 +1,50 @@
+---
+// "Worklume sorts the work by client" demo. Two clear items, one the visitor settles with a tap.
+const rows = [
+  { what: "Sharma ITR computation.xlsx", where: "Excel", time: "1 h 10 m", to: "Client A · ITR" },
+  { what: "GSTR-3B filing", where: "GST portal", time: "35 m", to: "Client B · GST" },
+  { what: "Ledger scrutiny", where: "TallyPrime", time: "2 h 05 m", to: "Client C · Tax audit" },
+];
+---
+<figure class="sorter" data-sorter>
+  <ul>
+    {rows.map((r) => (
+      <li><span class="w"><b>{r.what}</b><small>{r.where} · {r.time}</small></span><span class="to">{r.to}</span></li>
+    ))}
+    <li class="ask" data-ask>
+      <span class="w"><b>Notes for meeting.docx</b><small>Word · 25 m</small></span>
+      <span class="q"><span>Who was this for?</span>
+        <button type="button">Client A</button><button type="button">Client C</button></span>
+    </li>
+  </ul>
+  <figcaption aria-live="polite" data-msg>Example. Three matched automatically, one needs a tap.</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-sorter]").forEach((root) => {
+    const ask = root.querySelector<HTMLElement>("[data-ask]")!;
+    ask.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const to = document.createElement("span");
+      to.className = "to";
+      to.textContent = `${b.textContent} · Meeting`;
+      ask.querySelector(".q")!.replaceWith(to);
+      ask.classList.remove("ask");
+      root.querySelector("[data-msg]")!.textContent = `Done. Worklume keeps that as a rule you can see and delete, so it can match this file to ${b.textContent} next time.`;
+    }));
+  });
+</script>
+
+<style>
+  .sorter { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .w { display: flex; flex-direction: column; min-width: 0; }
+  .w b { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+  small { font-size: 13px; color: var(--dim); }
+  .sorter :global(.to) { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); color: var(--accent-text); }
+  .ask { border: 1px dashed var(--teal); }
+  .q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  button { font: inherit; font-weight: 600; font-size: 14px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 480px) { .q > span { width: 100%; } }
+  figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); min-height: 3em; }
+</style>

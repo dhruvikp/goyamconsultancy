@@ -1,0 +1,55 @@
+---
+import Worklume from "../../layouts/Worklume.astro";
+import { site } from "../../site.config";
+const url = new URL("/worklume/for-employees/", Astro.site).toString();
+const share = `https://wa.me/?text=${encodeURIComponent(`Worklume at our office: what it does and doesn't do. ${url}`)}`;
+---
+<Worklume title="Worklume at your office: what it does and doesn't do" description="For employees and articled assistants: why your firm uses Worklume, what it sees, what it never sees, and what you control.">
+  <section class="wrap wl-page">
+    <h1 class="display">Worklume at your office: what it does and doesn't do</h1>
+    <p class="lead">Your firm uses it to know how much work each client really takes, so fees are fair and billing is right. It is not there to rank you or watch what you type.</p>
+
+    <div class="two">
+      <div>
+        <h2 class="display">What it sees</h2>
+        <p>Which program or website is open, its window title, and for how long. Screenshots only if your firm has switched them on, with private sites blurred.</p>
+      </div>
+      <div class="never">
+        <h2 class="display">What it never sees</h2>
+        <p>What you type. Your passwords. Your clipboard. Your webcam or microphone. Your messages.</p>
+      </div>
+    </div>
+
+    <h2 class="display sub">What you control</h2>
+    <dl>
+      <div><dt>Your breaks</dt><dd>Start a personal break any time. The break is logged, and no screenshots are taken.</dd></div>
+      <div><dt>Your own timeline</dt><dd>Open “My Day” to see what your owner sees.</dd></div>
+      <div><dt>A record of every look</dt><dd>Owners can't quietly open your screenshots. Each view is recorded.</dd></div>
+      <div><dt>Your own devices</dt><dd>Office PCs only. It is never installed on your phone or personal laptop.</dd></div>
+      <div><dt>No timesheets</dt><dd>You don't fill in hours. At most, a short daily list asks which client something was for.</dd></div>
+    </dl>
+
+    <div class="wl-next">
+      <div>
+        <h2 class="display">Still have a question?</h2>
+        <p>Ask your firm's owner, or write to <a class="link" href={`mailto:${site.email}?subject=Worklume%20question`}>{site.email}</a>.</p>
+      </div>
+      <a class="btn btn-ghost" href={share}>Share this page on WhatsApp</a>
+    </div>
+  </section>
+</Worklume>
+
+<style>
+  .two { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); border-radius: 24px; overflow: hidden; }
+  .two > div { padding: clamp(24px, 4vw, 44px); }
+  .two h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .two p { font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .two .never { background: #0F2942; color: #FFFFFF; }
+  .two .never p { color: #E2E8F0; }
+  .sub { font-size: 34px; margin: 64px 0 20px; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 240px 1fr; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--border); font-size: 17px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  @media (max-width: 700px) { .two, dl div { grid-template-columns: 1fr; } }
+</style>
