@@ -174,9 +174,9 @@ const steps = [
       </div>
       <div class="lab">
         {lab.map((p) => (
-          <a class={`lab-card reveal ${p.data.featured ? "featured" : "card"}`} href={`${base}lab/${p.id}/`}>
-            <span class={`status ${p.data.status === "Live" || p.data.status === "Live pilot" ? "live" : ""}`}>
-              {(p.data.status === "Live" || p.data.status === "Live pilot") && <span class="dot"></span>}{p.data.status}
+          <a class={`lab-card reveal ${p.data.featured ? "featured" : "card"}`} href={`${base}${p.data.link ?? `lab/${p.id}/`}`}>
+            <span class={`status ${["Live", "Live pilot", "Pilot open"].includes(p.data.status) ? "live" : ""}`}>
+              {(["Live", "Live pilot", "Pilot open"].includes(p.data.status)) && <span class="dot"></span>}{p.data.status}
             </span>
             <h3 class="display lab-title">{p.data.title}</h3>
             <p class="lab-sum">{p.data.tagline}. {p.data.summary}</p>
@@ -357,7 +357,7 @@ const steps = [
   @media (max-width: 860px) { .wl { grid-template-columns: 1fr; } }
 
   /* Lab */
-  .lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
   .lab-card { border-radius: 28px; padding: 44px; display: flex; flex-direction: column; gap: 20px; min-height: 340px; transition: transform 0.2s ease; }
   .lab-card:hover { transform: translateY(-4px); }
   .lab-card.featured { background: var(--accent); color: var(--accent-ink); }

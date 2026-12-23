@@ -153,7 +153,13 @@ const orgJsonLd = {
   nav a:hover { color: var(--text); }
   .actions { display: flex; align-items: center; gap: 10px; }
   .cta { min-height: 44px; padding: 0 18px; font-size: 14px; }
-  @media (max-width: 920px) { .top nav { display: none; } }
+  /* Small screens: the menu sits in its own row under the logo */
+  @media (max-width: 920px) {
+    .top { position: static; }
+    .bar { flex-wrap: wrap; padding-top: 14px; padding-bottom: 6px; }
+    .top nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 18px; font-size: 14px; }
+    .top nav a { padding: 9px 0; }
+  }
   @media (max-width: 520px) { .cta { display: none; } }
 
   .foot { border-top: 1px solid var(--border); margin-top: 0; }
