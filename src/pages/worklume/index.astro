@@ -3,6 +3,7 @@ import Worklume from "../../layouts/Worklume.astro";
 import FeePrism from "../../components/FeePrism.astro";
 import ClientGuess from "../../components/ClientGuess.astro";
 import FeeCheck from "../../components/FeeCheck.astro";
+import WhyWorklume from "../../components/WhyWorklume.astro";
 import WorkSorter from "../../components/WorkSorter.astro";
 import PricingPlans from "../../components/PricingPlans.astro";
 import { worklume as facts } from "../../worklume.config";
@@ -15,18 +16,12 @@ const problems = [
   { title: "Billing takes days", text: "At month end, partners rebuild invoices from memory, WhatsApp and Excel, and some work never gets billed." },
 ];
 
-const compare = [
-  ["Needs staff to log time", "No", "Yes", "No"],
-  ["Shows profit per client", "No", "Only if timesheets are filled", "Yes"],
-  ["GST invoices from real work", "No", "Partly", "Yes"],
-  ["Visible to employees, who see their own data", "Often not", "Not applicable", "Always"],
-  ["Captures keystrokes or webcam", "Some do", "No", "Never"],
-];
-
 const faq = [
   { q: "Will my staff feel watched?", a: "Worklume is always visible, every employee accepts your written policy, and they see their own data just as you see it. It never ranks people or captures what they type. There is a ready page to share with your team." , link: { href: `${root}for-employees/`, label: "Read the page for your team" } },
   { q: "What exactly does it record?", a: "Which program or website is in use and for how long, window titles, and (only if you switch them on) screenshots at an interval you choose, with private sites blurred first. It never records keystroke content, passwords, clipboard, webcam, microphone or message contents." },
   { q: "Do my staff need to fill in timesheets?", a: "No. Work is matched to clients automatically. Anything unclear comes up in a short daily list to confirm with one tap, and that list gets shorter as Worklume learns your firm." },
+  { q: "Do I have to replace my practice software?", a: "No. Keep it for client documents, portals and e-signing. Worklume runs alongside it and adds automatic time, profit per client and GST invoices from real work. Import your clients from an Excel export." },
+  { q: "How is this different from an employee tracker?", a: "Trackers tell you who was busy. Worklume tells you which clients the work was for, what each client really costs you, and what to bill. And it is built to be open with your team: employees see their own data, and nothing typed is ever captured." },
   { q: "What about work away from the PC, like client meetings or calls?", a: "Staff can add off-PC time in a few seconds, and you approve it." },
   { q: "Does it work with Tally, Excel and the government portals?", a: "It recognises time spent in them and matches it to clients. It does not log into the portals or change anything in them." },
   { q: "Where is my data stored?", a: "Your choice: our cloud in India (AWS Mumbai), or a server in your own office, where no data leaves the building.", link: { href: `${root}security/`, label: "Details on the security page" } },
@@ -182,18 +177,15 @@ const jsonLd = [
   </section>
 
   <section class="wrap band">
-    <h2 class="display h2 narrow">Not another tracker. Not another timesheet.</h2>
-    <div class="table" role="region" aria-label="Comparison" tabindex="0">
-      <table>
-        <thead><tr><td></td><th scope="col">Employee trackers</th><th scope="col">Timesheet practice tools</th><th scope="col" class="us">Worklume</th></tr></thead>
-        <tbody>{compare.map(([k, a, b, c]) => <tr><th scope="row">{k}</th><td data-l="Employee trackers">{a}</td><td data-l="Timesheet tools">{b}</td><td data-l="Worklume" class="us">{c}</td></tr>)}</tbody>
-      </table>
-    </div>
     <div class="india">
-      <h3 class="display">Made for Indian CA practices</h3>
+      <h2 class="display">Made for Indian CA practices</h2>
       <p>Knows ITR, GST, TDS and audit work out of the box, with Indian filing deadlines and holidays. Bills the way CA firms actually charge: fixed fee, retainer, per return and hourly.</p>
       <p class="lives">Your choice of where data lives: our cloud in India (AWS Mumbai), or a server in your own office so no data leaves the building. <a class="more" href={`${root}security/#choose`}>Compare cloud and your own server →</a></p>
     </div>
+  </section>
+
+  <section class="wrap band" id="why">
+    <WhyWorklume />
   </section>
 
   <section class="tint">
@@ -303,22 +295,9 @@ const jsonLd = [
   .tags li { padding: 9px 14px; border: 1px solid #41607F; border-radius: 10px; font-size: 15px; }
   @media (max-width: 760px) { .trust-grid { grid-template-columns: 1fr; } }
 
-  .table { margin-top: 40px; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; }
-  th, table td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--border); font-weight: 400; color: var(--muted); }
-  thead th { font-weight: 600; color: var(--text); }
-  tbody th { color: var(--text); font-weight: 500; padding-left: 0; }
-  table .us { background: var(--surface-2); color: var(--text); font-weight: 600; }
-  @media (max-width: 700px) {
-    thead { display: none; }
-    tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    tbody th { display: block; border: 0; padding: 0 0 8px; font-weight: 600; }
-    table td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 7px 12px; font-size: 15px; text-align: right; }
-    td::before { content: attr(data-l); text-align: left; color: var(--dim); font-weight: 400; }
-    table .us { border-radius: 8px; }
-  }
-  .india { margin-top: 56px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 40px; align-items: baseline; }
-  .india h3 { font-size: 26px; letter-spacing: -0.02em; }
+  #why, #pricing { scroll-margin-top: 110px; }
+  .india { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 40px; align-items: baseline; }
+  .india h2 { font-size: 26px; letter-spacing: -0.02em; }
   .india .lives { grid-column: 2; }
   .india p { color: var(--muted); font-size: 18px; }
   @media (max-width: 760px) { .india { grid-template-columns: 1fr; } .india .lives { grid-column: 1; } }

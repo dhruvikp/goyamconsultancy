@@ -16,14 +16,15 @@ const facts = {
     { staff: "26–50 staff", yearly: 126000 },
   ],
   onPremInstall: 14999,
-  // Set to true only when device certificates (mTLS) are on in production.
-  deviceCertificates: false,
+  // Device certificates (mTLS) are on in production: confirmed by the owner. Set to false if that changes.
+  deviceCertificates: true,
 
   foundingFirms: "[10]" as string | null,
   pilotPlaces: "[10] pilot places for the [2027] season." as string | null,
   replyWithin: "[2 working days]" as string | null,
   windows: "Windows office PCs. [Owner: minimum Windows version]" as string | null,
   setupTime: "[Owner: real figure after the first pilot]" as string | null,
+  importTime: "[in minutes]" as string | null, // client list import, e.g. "in 10 minutes"; real figure after the first pilot
   serverSpec: "[Owner: minimum server spec, after the first on-prem install]" as string | null,
   privacyEmail: "[privacy contact email]" as string | null,
   // Documents: put the PDF in public/worklume/ and give its path, e.g. "/worklume/employee-policy.pdf"

@@ -16,6 +16,7 @@ const links = [
   { href: `${root}privacy/`, label: "Privacy" },
   { href: `${root}security/`, label: "Security" },
   { href: `${root}for-employees/`, label: "For your team" },
+  { href: `${root}#why`, label: "Why Worklume" },
   { href: `${root}#pricing`, label: "Pricing" },
 ];
 ---
@@ -58,13 +59,13 @@ const links = [
 <style>
   .wl-top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
   .wl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 76px; }
-  .wl-bar nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .wl-bar nav { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
   .wl-bar nav a { color: var(--muted); padding: 8px 0; white-space: nowrap; border-bottom: 2px solid transparent; }
   .wl-bar nav a:hover { color: var(--text); }
   .wl-bar nav a[aria-current] { color: var(--text); border-bottom-color: var(--teal); }
   .wl-actions { display: flex; align-items: center; gap: 10px; }
   .wl-cta { gap: 0; min-height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1120px) {
     .wl-top { position: static; }
     .wl-bar { flex-wrap: wrap; padding-top: 14px; padding-bottom: 6px; }
     .wl-bar nav { order: 3; width: 100%; font-size: 14px; flex-wrap: wrap; gap: 0 20px; }
